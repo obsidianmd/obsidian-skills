@@ -50,6 +50,15 @@ Many commands accept `file` or `path` to target a file. Without either, the acti
 - `file=<name>` — resolves like a wikilink (name only, no path needed). `.md` is optional; other file types need their extension, e.g. `file="Projects.base"`. Aliases don't resolve.
 - `path=<path>` — exact path from vault root, e.g. `folder/note.md`
 
+The `base` commands don't resolve `file=` that way:
+
+- `base:query` needs the exact file name, extension included: `file="Tasks.base"` works, but `file="Tasks"` fails with `Error: Base file not found: Tasks` even though other commands resolve a bare note name.
+- `base:views` ignores `file=` and `path=` and always reads the active file. Its `Error: Active file is not a base file: <active>` names the active file, not the file that was passed, so open the base first and call it without a target:
+
+```bash
+obsidian open path="Tasks.base" && obsidian base:views
+```
+
 ## Vault targeting
 
 Without `vault=`, commands target the vault that contains the current directory, then the most recently focused vault. `vault=<name>` only works as the first parameter; anywhere else it's ignored:
