@@ -60,6 +60,8 @@ obsidian vault="My Vault" search query="test"
 
 Use `vault=` when the user has selected a vault. If the target is unclear and the user has several vaults, ask which one before changing files.
 
+Use `obsidian templates` to list the vault's templates and `obsidian daily:path` to get the expected path for today's daily note. For settings not exposed by a CLI command, read the vault's [configuration folder](https://help.obsidian.md/configuration-folder) directly.
+
 ## Common patterns
 
 ```bash

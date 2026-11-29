@@ -7,18 +7,26 @@ description: Create and edit Obsidian Flavored Markdown with wikilinks, embeds, 
 
 Create and edit valid Obsidian Flavored Markdown. Obsidian extends CommonMark and GFM with wikilinks, embeds, callouts, properties, comments, and other syntax. This skill covers only Obsidian-specific extensions -- standard Markdown (headings, bold, italic, lists, quotes, code blocks, tables) is assumed knowledge.
 
+## Vault settings
+
+Before creating notes, adding attachments, or choosing a template, check the vault's [configuration folder](https://help.obsidian.md/configuration-folder). It is `.obsidian` at the vault root by default; use the active override if one is configured. Read the relevant files without editing them:
+
+- `app.json`: `attachmentFolderPath` sets the [location for new attachments](https://help.obsidian.md/attachments). The default is the vault root; a vault can also put attachments in a named folder, beside the note, or in a subfolder beside it. Check the vault's **Files and links** settings for its default note location and internal link preferences.
+- `templates.json`: `folder` is the vault-relative folder used by the core [Templates](https://help.obsidian.md/plugins/templates) plugin.
+- `daily-notes.json`: check the core [Daily notes](https://help.obsidian.md/plugins/daily-notes) plugin's note folder, date format, and template. The date format can include subfolders.
+
+If a file or key is missing, use documented defaults where applicable. If the destination or template is still unclear, ask rather than assuming a custom path.
+
 ## Workflow: Creating an Obsidian Note
 
 1. **Add frontmatter** with properties (title, tags, aliases) at the top of the file. See [PROPERTIES.md](references/PROPERTIES.md) for all property types.
 2. **Write content** using standard Markdown for structure, plus Obsidian-specific syntax below.
-3. **Link related notes** using wikilinks (`[[Note]]`) for internal vault connections, or standard Markdown links for external URLs.
-4. **Embed content** from other notes, images, or PDFs using the `![[embed]]` syntax. See [EMBEDS.md](references/EMBEDS.md) for all embed types.
+3. **Link related notes** using the vault's preferred internal link format (wikilinks by default). Use standard Markdown links for external URLs.
+4. **Embed content** from other notes, images, or PDFs by prefixing the internal link with `!`. See [EMBEDS.md](references/EMBEDS.md) for examples.
 5. **Add callouts** for highlighted information using `> [!type]` syntax. See [CALLOUTS.md](references/CALLOUTS.md) for all callout types.
 6. **Verify** the note renders correctly in Obsidian's reading view.
 
-> When choosing between wikilinks and Markdown links: use `[[wikilinks]]` for notes within the vault (Obsidian tracks renames automatically) and `[text](url)` for external URLs only.
-
-## Internal Links (Wikilinks)
+## Internal Links
 
 ```markdown
 [[Note Name]]                          Link to note
@@ -28,6 +36,8 @@ Create and edit valid Obsidian Flavored Markdown. Obsidian extends CommonMark an
 [[#Heading in same note]]              Same-note heading link
 ```
 Inside Markdown tables, escape wikilink alias pipes as `[[Note\|Alias]]` so the alias separator is not parsed as a table cell delimiter. When a table follows a paragraph, leave a blank line above it, or it renders as plain text.
+
+For Markdown links, include the file extension and URL-encode the destination, e.g. `[Note Name](Note%20Name.md)`.
 
 Links resolve by file name, not by the `aliases` property. A bare `[[Alias]]` stays unresolved; write `[[Note|Alias]]` to show an alias.
 
@@ -47,7 +57,7 @@ For lists and quotes, place the block ID on a separate line after the block:
 
 ## Embeds
 
-Prefix any wikilink with `!` to embed its content inline:
+Prefix an internal link with `!` to embed its content inline, e.g. `![[image.png]]` or `![Image](image.png)`:
 
 ```markdown
 ![[Note Name]]                         Embed full note
