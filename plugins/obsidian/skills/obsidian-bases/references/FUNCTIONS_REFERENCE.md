@@ -142,6 +142,10 @@ When subtracting two dates, the result is a **Duration** type (not a number). Du
 | `unique()` | `list.unique(): list` | Remove duplicates |
 | `isEmpty()` | `list.isEmpty(): boolean` | No elements |
 
+## Custom Summary Formulas
+
+In a custom summary formula, `values` is the list of values for the mapped property across the view's results. `values.mean()` returns the mean of numeric values. See the `values.mean().round(3)` example in [SKILL.md](../SKILL.md#custom-summary-formulas).
+
 ## File Functions
 
 | Function | Signature | Description |
