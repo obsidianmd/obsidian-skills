@@ -41,6 +41,8 @@ Links go in Text or List properties: `related: "[[Other Note]]"`. Always quote w
 - `aliases` - Alternative names for the note, offered in link suggestions. A bare `[[Alias]]` doesn't resolve; write `[[Note|Alias]]`
 - `cssclasses` - CSS classes applied to the note in reading/editing view
 
+Write the plural names. Obsidian 1.9 dropped support for `tag`, `alias`, and `cssclass` as default properties.
+
 ## Tags
 
 ```markdown

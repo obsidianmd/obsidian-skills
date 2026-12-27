@@ -14,6 +14,8 @@
 ![[image.png]]
 ![[image.png|640x480]]    Width x Height
 ![[image.png|300]]        Width only (maintains aspect ratio)
+![[image.png#invert]]     Invert colors in dark mode
+![[image.png#invert|300]] Invert, with a width
 ```
 
 ## External Images
@@ -36,7 +38,16 @@
 ![[document.pdf]]
 ![[document.pdf#page=3]]
 ![[document.pdf#height=400]]
+![[document.pdf#page=3&height=400]]
 ```
+
+## Embed Canvas
+
+```markdown
+![[My canvas.canvas]]
+```
+
+An embedded canvas shows its shapes, but not the text inside cards.
 
 ## Embed Bases
 
