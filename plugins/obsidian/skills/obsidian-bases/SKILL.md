@@ -256,11 +256,13 @@ views:
 views:
   - type: cards
     name: "Gallery"
+    image: note.cover            # Optional: property shown as the cover image
     order:
       - file.name
-      - cover_image
       - description
 ```
+
+The `image` property can hold a link to an attachment (`"[[cover.jpg]]"`), an image URL, or a hex color.
 
 ### List View
 
@@ -295,14 +297,23 @@ views:
 
 ### Map View
 
-Requires latitude/longitude properties and the Maps community plugin.
+Requires Obsidian 1.10+ and the Maps community plugin. `coordinates` names the property that places each marker; without it the map has no markers.
 
 ```yaml
 views:
   - type: map
     name: "Locations"
-    # Map-specific settings for lat/lng properties
+    coordinates: note.coordinates
+    markerIcon: note.icon        # Optional: property with a Lucide icon name
+    markerColor: note.color      # Optional: property with a CSS color
+    center: "[48.85, 2.35]"      # Optional: formula, [latitude, longitude]
+    defaultZoom: 12              # Optional
+    order:
+      - file.name
+      - address
 ```
+
+The coordinates property is either text (`"48.85837, 2.294481"`) or a list of latitude, then longitude. If notes store them separately, combine them in a formula such as `coords: '[latitude, longitude]'` and set `coordinates: formula.coords`.
 
 ## Sorting
 
@@ -455,8 +466,8 @@ properties:
 views:
   - type: cards
     name: "Library"
+    image: note.cover
     order:
-      - cover
       - file.name
       - author
       - formula.status_icon
