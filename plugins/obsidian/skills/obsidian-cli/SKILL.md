@@ -66,7 +66,7 @@ Use `vault=` when the user has selected a vault. If the target is unclear and th
 
 ```bash
 obsidian read file="My Note"
-obsidian create name="New Note" template="Template"   # a template replaces content=
+obsidian create path="Inbox/New Note.md" template="Template"  # a template replaces content=
 obsidian create name="New Note" content="# Hello" open  # also open in Obsidian
 obsidian append file="My Note" content="New line"
 obsidian rename path="folder/note.md" name="New name"
