@@ -17,6 +17,15 @@ files=(
   ".claude-plugin/marketplace.json"
 )
 
+# Perl's -i warns but exits successfully for missing files. Check all paths
+# before updating any versions so a sparse checkout can't split a release.
+for file in "${files[@]}"; do
+  if [[ ! -f "$file" ]]; then
+    echo "Missing manifest: $file" >&2
+    exit 1
+  fi
+done
+
 current_version="$(sed -nE 's/^[[:space:]]*"version": "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' "${files[0]}" | head -n 1)"
 IFS=. read -r major minor patch <<< "$current_version"
 
